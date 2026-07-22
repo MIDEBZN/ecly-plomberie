@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+  {
+    title: "Transparence Totale",
+    desc: "Aucune surprise sur la facture. Chaque intervention fait l'objet d'un devis préalable validé par le client.",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`
+  },
+  {
+    title: "Proximité & Réactivité",
+    desc: "Basés au cœur de Wavre, nous garantissons un temps d'intervention de 30 minutes dans tout le Brabant Wallon.",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />`
+  },
+  {
+    title: "Savoir-Faire Agréé",
+    desc: "Nos plombiers et chauffagistes sont diplômés, certifiés Cerga et formés aux dernières technologies de détection non-destructive.",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 01-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />`
+  },
+  {
+    title: "Engagés Écologiquement",
+    desc: "Installation d'équipements économes en eau et chaudières à haut rendement énergétique pour préserver l'environnement et votre budget.",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V11.4" />`
+  }
+];
+
+const certs = [
+  { name: "Agrément Cerga Gaz", desc: "Habilitation officielle pour la conformité et l'entretien des installations gaz en Belgique." },
+  { name: "Garantie Décennale", desc: "Couverture d'assurance décennale complète pour les projets de rénovation et gros sanitaires." },
+  { name: "Certification Hydrocurage", desc: "Techniciens spécialisés dans le dégorgement haute pression et l'endoscopie de canalisation." },
+  { name: "Agrément Soltherm", desc: "Expertise certifiée pour les installations solaires et chauffe-eau thermodynamiques." }
+];
+---
+
+<Layout title="À Propos d'Ecly | Entreprise de Plomberie & Chauffage à Wavre" description="Découvrez l'histoire, les valeurs et les certifications d'Ecly, votre artisan plombier de confiance à Wavre et dans le Brabant Wallon." currentPage="/about">
+  
+  <!-- HERO BANNER -->
+  <section class="py-16 bg-slate-900/80 border-b border-slate-800 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-400 bg-brand-500/10 px-3.5 py-1 rounded-full border border-brand-500/20">
+        Notre Histoire & Engagements
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white">
+        À Propos d'Ecly Plomberie
+      </h1>
+      <p class="text-slate-300 text-base max-w-2xl mx-auto">
+        Depuis plus de 15 ans, Ecly incarne l'excellence et la réactivité dans le domaine de la plomberie et du chauffage à Wavre.
+      </p>
+    </div>
+  </section>
+
+  <!-- STORY SECTION -->
+  <section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+            L'Esprit Artisan Wavrien
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Une entreprise familiale alliée aux technologies modernes
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Fondée à Wavre, <strong class="text-white">Ecly</strong> s'est développée autour d'un constat simple : les particuliers et professionnels recherchent désespérément des plombiers ponctuels, honnêtes sur les tarifs et capables d'intervenir sans délai en cas de sinistre d'eau.
+          </p>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Nous avons investi dans des équipements de pointe — caméras thermiques infrarouges, localisateurs acoustiques de fuites et furets d'hydrocurage mobile — afin de résoudre vos problèmes au plus vite sans créer de dégradations superflues.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-2xl font-extrabold text-brand-400">100%</div>
+              <div class="text-xs text-slate-400">Artisans Certifiés Belges</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-2xl font-extrabold text-brand-400">24/7</div>
+              <div class="text-xs text-slate-400">Dépannage d'Urgence</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="glass-panel p-8 rounded-3xl border border-brand-500/20 shadow-glow space-y-6">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Notre Charte Qualité en 4 Points
+            </h3>
+
+            <ul class="space-y-4 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                <span><strong>Réactivité absolue :</strong> Une permanence téléphonique tenue par des techniciens compétents à Wavre.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                <span><strong>Devis écrit systématique :</strong> Présenté et signé avant toute action payante.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                <span><strong>Pièces d'origine :</strong> Remplacement uniquement par des composants constructeur garantis.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                <span><strong>Propreté post-chantier :</strong> Protection des sols et nettoyage intégral après travaux.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES GRID -->
+  <section class="py-20 bg-slate-900/50 border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <h2 class="text-3xl font-extrabold text-white">Nos Valeurs Fondamentales</h2>
+        <p class="text-slate-400 text-sm">Ce qui guide le travail de nos plombiers au quotidien.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {values.map((v) => (
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={v.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-white">{v.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+  <section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+          Sécurité & Conformité
+        </span>
+        <h2 class="text-3xl font-extrabold text-white">Nos Agréments Officiels</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {certs.map((c) => (
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">
+              ✓
+            </div>
+            <h4 class="text-base font-bold text-white">{c.name}</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center pt-6">
+        <a href="/contact" class="px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-brand-600 to-brand-500 shadow-glow inline-flex items-center gap-2 text-sm">
+          <span>Contactez nos artisans agréés à Wavre</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

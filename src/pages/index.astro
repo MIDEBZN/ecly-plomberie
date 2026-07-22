@@ -1,0 +1,447 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />`,
+    title: "Dépannage Urgence 24/7",
+    tag: "Intervention en 30 min",
+    desc: "Canalisation bouchée, fuite d'eau importante, panne de chauffage ou chauffe-eau en panne. Nos plombiers interviennent immédiatement à Wavre.",
+    link: "/services#depannage"
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />`,
+    title: "Débouchage Canalisations",
+    tag: "Hydrocurage HP",
+    desc: "Débouchage haute pression pour WC, évier, baignoire, douche et égouts principaux. Inspection caméra pour un résultat garanti.",
+    link: "/services#debouchage"
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />`,
+    title: "Recherche de Fuite",
+    tag: "Non-destructive",
+    desc: "Détection thermique, acoustique et gaz traceur sans casser vos sols ni vos murs. Rapport officiel pour votre assurance habitation.",
+    link: "/services#fuites"
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.364A9 9 0 016.343 7.05m12.728 0A9 9 0 016.343 18.364M12 3v18" />`,
+    title: "Entretien & Dépannage Chaudière",
+    tag: "Agréé Cerga",
+    desc: "Entretien réglementaire, attestation légale, détartrage et réparation express de chaudières gaz et mazout toutes marques (Vaillant, Bulex, Junkers).",
+    link: "/services#chauffage"
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />`,
+    title: "Rénovation Salle de Bains",
+    tag: "Clé en main",
+    desc: "Conception et installation de douche italienne, remplacement de baignoire, robinetterie moderne, carrelage et tuyauteries encastrées.",
+    link: "/services#salle-de-bain"
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />`,
+    title: "Boiler & Chauffe-Eau",
+    tag: "Économie d'énergie",
+    desc: "Installation et remplacement rapide de boilers électriques, thermodynamiques et chauffe-eau instantanés avec réglage haute performance.",
+    link: "/services#boiler"
+  }
+];
+
+const testimonials = [
+  {
+    name: "Marc Vandevelde",
+    location: "Wavre Centre",
+    rating: 5,
+    date: "Il y a 3 jours",
+    comment: "Intervention en 25 minutes un dimanche soir pour une fuite d'eau importante au sous-sol. Plombier très courtois, tarif annoncé par téléphone et scrupuleusement respecté. Un service impeccable !"
+  },
+  {
+    name: "Sophie Dubois",
+    location: "Ottignies-LLN",
+    rating: 5,
+    date: "La semaine dernière",
+    comment: "Remplacement complet de ma chaudière gaz. Travail très propre, attestation d'entretien remise directement et explications très claires sur les réglages. Je recommande Ecly les yeux fermés."
+  },
+  {
+    name: "Thomas Leclercq",
+    location: "Limal",
+    rating: 5,
+    date: "Il y a 2 semaines",
+    comment: "Débouchage de canalisation avec caméra thermique. Le problème a été localisé très vite et résolu sans tout démolir. Devis gratuit et très honnête."
+  }
+];
+---
+
+<Layout title="Ecly - Plomberie & Chauffage à Wavre | Dépannage Urgence 24/7" currentPage="/">
+  <!-- HERO SECTION -->
+  <section class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-radial-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <!-- Emergency Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-brand-500/30 text-xs sm:text-sm font-semibold text-brand-300 shadow-glow">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Artisans Plombiers Disponibles 24h/24 à Wavre & Alentours</span>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+            Plomberie & Chauffage <br />
+            <span class="gradient-accent">d'Excellence à Wavre</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-300 max-w-2xl font-normal leading-relaxed mx-auto lg:mx-0">
+            Dépannage d'urgence en 30 minutes, débouchage canalisations, recherche de fuite d'eau et installation de chaudières. <strong class="text-white">Prix fixes & Devis 100% Gratuit.</strong>
+          </p>
+
+          <!-- Key Highlights Bullet List -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-xl mx-auto lg:mx-0 text-left">
+            <div class="flex items-center gap-2 text-slate-300 text-sm font-medium">
+              <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Arrivée en 30 min</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-300 text-sm font-medium">
+              <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Devis sans surprise</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-300 text-sm font-medium">
+              <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Agréé Assurances</span>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a
+              href="tel:+3210123456"
+              class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-3 transform hover:-translate-y-0.5 transition-all"
+            >
+              <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>Appeler : 010 12 34 56</span>
+            </a>
+
+            <a
+              href="/contact"
+              class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-brand-500 flex items-center justify-center gap-2 transition-all"
+            >
+              <span>Obtenir un devis gratuit</span>
+              <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="pt-6 border-t border-slate-800/80 flex items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="text-amber-400 text-base">★★★★★</span>
+              <span class="font-bold text-white">4.9/5</span>
+              <span>(+450 avis vérifiés)</span>
+            </div>
+            <span>•</span>
+            <div>Garantie Décennale</div>
+            <span>•</span>
+            <div>Matériel Pro Certifié</div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Fast Emergency / Quote Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-brand-500/20 shadow-glow relative overflow-hidden">
+            <div class="absolute top-0 right-0 px-4 py-1.5 bg-brand-500/20 border-b border-l border-brand-500/30 text-brand-300 text-xs font-bold rounded-bl-xl">
+              RÉPONSE IMMÉDIATE
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Demande d'Intervention Rapide
+            </h3>
+            <p class="text-xs text-slate-400 mb-6">Sélectionnez votre besoin et recevez l'estimation et la disponibilité de notre équipe.</p>
+
+            <form id="hero-quick-form" class="space-y-4" action="/contact">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Service recherché *</label>
+                <select required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-brand-500 focus:outline-none">
+                  <option value="">Sélectionnez un problème...</option>
+                  <option value="urgency">Fuite d'eau urgente (Robinet, tuyau, plafond)</option>
+                  <option value="debouchage">Débouchage WC / Évier / Égout</option>
+                  <option value="panne">Panne de chaudière / Pas d'eau chaude</option>
+                  <option value="recherche">Recherche de fuite invisible</option>
+                  <option value="salle-de-bain">Projet Salle de Bain / Rénovation</option>
+                  <option value="autre">Autre demande de plomberie</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Localité dans le Brabant Wallon *</label>
+                <select required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-brand-500 focus:outline-none">
+                  <option value="wavre">1300 Wavre (Centre, Limal, Bierges)</option>
+                  <option value="lln">1340 Ottignies-Louvain-la-Neuve</option>
+                  <option value="rixensart">1330 Rixensart / Genval</option>
+                  <option value="grez">1390 Grez-Doiceau</option>
+                  <option value="chaumont">1250 Chaumont-Gistoux</option>
+                  <option value="autre-bw">Autre commune limitrophe</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Votre Téléphone *</label>
+                <input type="tel" required placeholder="ex: 0470 12 34 56" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl font-bold text-white bg-gradient-to-r from-brand-600 to-accent-600 hover:from-brand-500 hover:to-accent-500 shadow-glow transition-all flex items-center justify-center gap-2">
+                <span>Calculer mon devis / intervention</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </form>
+
+            <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Confidentialité garantie</span>
+              <span class="text-brand-300 font-medium">Sans engagement</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="border-y border-slate-800 bg-slate-900/60 py-10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white gradient-accent">15+ Ans</div>
+          <div class="text-xs sm:text-sm text-slate-400 font-medium">D'expérience à Wavre</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white gradient-accent">30 Min</div>
+          <div class="text-xs sm:text-sm text-slate-400 font-medium">Temps d'arrivée moyen</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white gradient-accent">3.500+</div>
+          <div class="text-xs sm:text-sm text-slate-400 font-medium">Interventions réussies</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white gradient-accent">100%</div>
+          <div class="text-xs sm:text-sm text-slate-400 font-medium">Prix transparents & garantis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="py-20 lg:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 bg-brand-500/10 inline-block px-3 py-1 rounded-full border border-brand-500/20">
+          Nos Domaines d'Expertise
+        </h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">
+          Services complets de Plomberie & Chauffage
+        </p>
+        <p class="text-slate-400 text-base">
+          Que ce soit pour une panne soudaine ou un projet de rénovation complète, l'équipe Ecly met son savoir-faire certifié à votre service.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {services.map((item) => (
+          <div class="glass-panel glass-panel-hover rounded-2xl p-8 flex flex-col justify-between relative group">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-500/20 to-accent-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400 group-hover:scale-110 transition-transform">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={item.icon} />
+                </div>
+                <span class="text-xs font-semibold text-brand-300 bg-brand-500/10 border border-brand-500/20 px-3 py-1 rounded-full">
+                  {item.tag}
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white group-hover:text-brand-300 transition-colors">
+                {item.title}
+              </h3>
+
+              <p class="text-slate-400 text-sm leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+              <a href={item.link} class="text-sm font-semibold text-brand-400 hover:text-white flex items-center gap-1.5 transition-colors">
+                <span>En savoir plus</span>
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <a href="tel:+3210123456" class="text-xs text-slate-400 hover:text-emerald-400 font-medium flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                Appeler
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/services" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-brand-500 text-sm font-semibold text-white transition-all">
+          <span>Découvrir l'ensemble de nos tarifs et prestations</span>
+          <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE ECLY SECTION -->
+  <section class="py-20 bg-slate-900/50 border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+            Pourquoi Choisir Ecly ?
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            La sérénité d'un travail d'artisan garanti
+          </h2>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Chez Ecly, nous croyons qu'une intervention de plomberie doit être rapide, sans stress et d'une transparence absolue. Pas d'estimations vagues ni d'heures supplémentaires injustifiées.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 shrink-0 mt-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-base font-bold text-white">Devis Gratuit avant chaque intervention</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Vous validez le prix ferme et définitif avant le moindre coup de clé anglaise.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 shrink-0 mt-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-base font-bold text-white">Équipement de Pointe (Hydrocurage & Caméra)</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Localisation exacte des bouchons et des fuites sans démolition inutile.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 shrink-0 mt-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-base font-bold text-white">Ancrage Local à Wavre & Brabant Wallon</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Des équipes basées directement à Wavre pour garantir un délai d'arrivée de 30 minutes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-3">
+              <div class="text-brand-400 font-bold text-lg">01. Transparence Tarifaire</div>
+              <p class="text-xs text-slate-400">Aucun frais caché. Nos tarifs sont communiqués par téléphone et confirmés par écrit sur le devis préalable.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-3">
+              <div class="text-brand-400 font-bold text-lg">02. Matériel Agréé</div>
+              <p class="text-xs text-slate-400">Nous travaillons exclusivement avec les pièces d'origine des grandes marques (Geberit, Grohe, Vaillant, Bulex).</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-3">
+              <div class="text-brand-400 font-bold text-lg">03. Rapport Assurance</div>
+              <p class="text-xs text-slate-400">Pour tout dégât des eaux, nous vous fournissons un dossier complet compatible avec les assurances belges.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-3">
+              <div class="text-brand-400 font-bold text-lg">04. Chantier Propre</div>
+              <p class="text-xs text-slate-400">Protection systématique de vos sols et nettoyage minutieux après chaque réparation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 inline-block px-3 py-1 rounded-full border border-amber-500/20">
+          Avis Clients Wavre
+        </h2>
+        <h3 class="text-3xl font-extrabold text-white">Ce que disent nos clients du Brabant Wallon</h3>
+        <p class="text-slate-400 text-sm">Des centaines de familles et commerçants nous font confiance chaque année.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {testimonials.map((review) => (
+          <div class="glass-panel p-6 rounded-2xl space-y-4 border border-slate-800 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="text-amber-400 font-bold text-sm">★★★★★</span>
+                <span>{review.date}</span>
+              </div>
+              <p class="text-slate-300 text-sm italic leading-relaxed">
+                "{review.comment}"
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-white">{review.name}</div>
+                <div class="text-xs text-brand-400 font-medium">{review.location}</div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">
+                ✓
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY CTA BANNER -->
+  <section class="py-16 bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 border-t border-brand-500/20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        SERVICE D'URGENCE DISPONIBLE MAINTENANT À WAVRE
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white max-w-3xl mx-auto">
+        Une fuite d'eau ou un WC bouché ? <br />
+        <span class="gradient-accent">Notre équipe arrive chez vous en 30 min</span>
+      </h2>
+
+      <p class="text-slate-300 text-base max-w-xl mx-auto">
+        Appelez dès maintenant notre ligne directe pour une prise en charge immédiate.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a
+          href="tel:+3210123456"
+          class="w-full sm:w-auto px-8 py-4 rounded-xl text-lg font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-3 transition-all transform hover:scale-105"
+        >
+          <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          010 12 34 56
+        </a>
+
+        <a
+          href="/contact"
+          class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-white bg-slate-800/90 border border-slate-700 hover:border-brand-400 transition-all"
+        >
+          Demander une intervention en ligne
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

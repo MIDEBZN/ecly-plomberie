@@ -1,0 +1,108 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPage?: string;
+}
+
+const {
+  title,
+  description = "Ecly - Entreprise de plomberie et chauffage à Wavre. Intervention d'urgence 24/7, débouchage, recherche de fuite d'eau, réparation chaudière et rénovation de salle de bain.",
+  currentPage = ""
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "name": "Ecly Plomberie Wavre",
+  "image": "https://ecly-plomberie.vercel.app/og-image.jpg",
+  "@id": "https://ecly-plomberie.vercel.app",
+  "url": "https://ecly-plomberie.vercel.app",
+  "telephone": "+3210123456",
+  "priceRange": "€€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Chaussée de Namur 84",
+    "addressLocality": "Wavre",
+    "postalCode": "1300",
+    "addressCountry": "BE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 50.7167,
+    "longitude": 4.6000
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Wavre" },
+    { "@type": "City", "name": "Ottignies-Louvain-la-Neuve" },
+    { "@type": "City", "name": "Rixensart" },
+    { "@type": "City", "name": "Grez-Doiceau" },
+    { "@type": "City", "name": "Chaumont-Gistoux" },
+    { "@type": "City", "name": "Overijse" }
+  ],
+  "sameAs": [
+    "https://facebook.com/eclyplomberiewavre"
+  ]
+};
+---
+
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="fr_BE" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-brand-500 selection:text-white">
+    <Header currentPage={currentPage} />
+    
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
